@@ -45,6 +45,7 @@
     box-sizing: border-box; /* Fundamental: incluye el padding en el tamaño total */
     margin: 0;
     padding: 0;
+
 }
 img, picture, svg {
     display: block; /* Elimina el espacio extraño debajo de las imágenes */
@@ -56,6 +57,8 @@ body {
     line-height: 1.8; /* Mejora la legibilidad */
     /* Centrado opcional para ver el diseño en medio de la pantalla */
     min-height: 100vh;
+    max-width: 200vw;
+
 
 }
 /* Tipografía base */
@@ -67,6 +70,8 @@ h1, h2, h3 {
 a {
     text-decoration: none; /* Adiós subrayados */
     font-family: var(--font-secondary), sans-serif;
+    color: var(--color-white);
+
 }
 /*.main{*/
 /*    display: grid;*/
@@ -140,6 +145,16 @@ header {
     display: none;
     /* Luego los haremos aparecer con JS o Hover */
 }
+.user-actions-mobile {
+    background: none;
+}
+.user-actions-mobile img {
+    display: none;
+    min-width: 32px; /* Obliga a que tenga ancho */
+    width: 32px;
+}
+
+
 .btn-login{
     background: none;
     border: none;
@@ -259,12 +274,12 @@ header {
 }
 .infrastructure-image img {
     /* Mueve los teléfonos arriba o abajo hasta que encajen */
-    margin-top: -30px;
-    width: 120%;
+    margin-top: -3rem;
+    width: 130%;
     height: auto;
 
     /* O usa transform si prefieres */
-    transform: translateY(-75px) translateX(-80px);
+    transform: translateY(-5rem) translateX(-9rem);
     /* 1. Libérala de la cárcel del grid */
     max-width: none;
 
@@ -363,13 +378,226 @@ header {
 
     /* 3. EL TRUCO: La movemos solo un poco a la derecha */
     /*translateX(10%) significa "muévete un 10% de tu propio ancho a la derecha" */
-    transform: translateX(15%);
+    transform: translateX(20%);
 }
 .laptop-section{
     padding: 8rem;
     background-color: var(--color-white);
     margin-top: 10rem;
+    overflow-x: hidden;
 }
+.laptop-image img{
+    width: 220%;
+    max-width: none;
+
+
+    /* 2. La centramos verticalmente por si acaso */
+    display: block;
+
+    /* 3. EL TRUCO: La movemos solo un poco a la derecha */
+    /*translateX(10%) significa "muévete un 10% de tu propio ancho a la derecha" */
+    transform: translateX(-65%);
+
+    margin-top: -10rem;
+
+}
+.laptop-cards{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
+    height: 40rem;
+    width: 110%;
+
+
+}
+.laptop-cards h3{
+    font-family: var(--font-primary), sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+
+
+
+}
+footer{
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 1rem;
+    background-color: var(--color-footer-bg);
+    border-radius: 0 4rem 0 0;
+    padding: 2rem;
+
+}
+.footer-links{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+    text-align: left;
+    color: var(--color-white);
+
+}
+.footer-links h4{
+    margin-bottom: 1rem;
+}
+ul{
+    list-style: none;
+
+
+}
+.footer-logo{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: -5rem;
+}
+/*.footer-column ul li a{*/
+/*    list-style: none;*/
+/*    color: var(--color-white);*/
+/*}*/
+/* =========================================
+   MEDIA QUERY: VERSIÓN MÓVIL (tablets y celulares)
+   ========================================= */
+@media (max-width: 480px) {
+
+    /* 1. HEADER & HERO
+       ========================================= */
+    header {
+        padding: 2rem 1.5rem;
+        justify-content: space-between; /* Logo izq, Hamburguesa der */
+    }
+
+    .nav-links,
+    .user-actions .btn-login,
+    .user-actions .btn-signup {
+        display: none; /* Ocultamos menú y botones de escritorio */
+    }
+
+    .logo {
+        padding: 0; /* Quitamos el padding gigante de escritorio */
+    }
+    .logo img{
+        width: 90%; /* Ajustamos tamaño del logo */
+    }
+
+    .user-actions {
+        padding: 2rem;
+    }
+
+    .user-actions-mobile img {
+        display: block; /* Aparece la hamburguesa */
+    }
+
+    .hero-section {
+        /* Ajustamos imagen de fondo móvil si la tienes, sino usa la misma */
+        /* background-image: url('../images/bg-pattern-intro-mobile.svg'), var(--bg-gradient-intro); */
+        padding: 6rem 1.5rem;
+        border-bottom-left-radius: 50px; /* Curva más suave en móvil */
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem; /* Título más pequeño */
+    }
+
+    /* 2. RESET GENERAL DE LAYOUT (De Grid a Pila Vertical)
+       ========================================= */
+    .features-wrapper,
+    .infrastructure-wrapper,
+    .laptop-wrapper {
+        display: flex;
+        /* TRUCO CLAVE: Pone la imagen (2do hijo) encima del texto (1er hijo) */
+        flex-direction: column-reverse;
+        gap: 3rem;
+        margin-top: 0; /* Reseteamos márgenes negativos de escritorio */
+        padding: 3rem 1.5rem;
+        text-align: center; /* Todo centrado */
+    }
+
+    /* 3. REINICIAR LAS IMÁGENES (Quitar los trucos de escritorio)
+       ========================================= */
+    .features-image img,
+    .laptop-image img {
+        width: 100%;
+        max-width: 200%;
+        transform: none; /* Quitamos el translateX */
+        margin: 0 auto;
+        display: block;
+    }
+    .features-section{
+        padding: 0;
+    }
+    /* Ajuste específico para la sección de Features */
+    .features-wrapper {
+        margin-top: 0;
+
+
+
+    }
+
+    /* Alineación de textos en las tarjetas */
+    .card,
+    .card-infrastructure {
+        align-items: center; /* Centrar items flex */
+        text-align: center;  /* Centrar texto */
+        padding: 0;          /* Quitar padding lateral excesivo */
+    }
+
+    /* 4. SECCIÓN INFRAESTRUCTURA (AZUL)
+       ========================================= */
+    .infrastructure-section {
+        height: auto; /* Dejamos que crezca según el contenido */
+        margin-top: 5rem;
+        padding-top: 0; /* Para que la imagen flote arriba */
+        padding-bottom: 4rem;
+        border-radius: 0 50px 0 50px;
+        text-align: center;
+    }
+
+    .infrastructure-image img {
+        margin-top: -6rem; /* Mantenemos el efecto flotante */
+        width: 100%;
+        max-width: 400px; /* Que no sea gigante en tablets */
+        transform: none;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* El wrapper de infraestructura necesita orden normal porque
+       aquí la imagen sí va arriba del texto visualmente */
+    .infrastructure-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 5. SECCIÓN LAPTOP
+       ========================================= */
+    .laptop-section {
+        padding: 4rem 1.5rem;
+        margin-top: 0;
+    }
+
+    /* 6. FOOTER
+       ========================================= */
+    footer {
+        grid-template-columns: 1fr; /* Una sola columna */
+        text-align: center;
+        gap: 3rem;
+        border-radius: 0 50px 0 0;
+    }
+
+    .footer-logo {
+        margin-top: 0;
+        justify-content: center;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr; /* Links uno debajo de otro */
+        gap: 2rem;
+        text-align: center;
+    }
+}
+
+
 
 
 
