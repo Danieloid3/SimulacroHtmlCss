@@ -1,0 +1,376 @@
+:root{
+    --font-primary: 'Overpass', sans-serif;
+    --font-secondary: 'Ubuntu', sans-serif;
+    /* =========================
+       PRIMARY COLORS
+       ========================= */
+    --color-cta-text: hsl(356, 100%, 66%);       /* Red 500: Texto "Connect", Botones */
+    --color-cta-hover: hsl(355, 100%, 74%);      /* Red 400: Hover de botones */
+    --color-headings: hsl(208, 49%, 24%);        /* Blue 900: Títulos (h1, h2, h3) */
+
+    /* =========================
+       NEUTRAL COLORS
+       ========================= */
+    --color-white: hsl(0, 100%, 100%);           /* Texto en fondos oscuros */
+    --color-body-text: hsl(207, 13%, 34%);       /* Gray 600: Párrafos generales */
+    --color-footer-bg: hsl(240, 10%, 16%);       /* Gray 900: Fondo del Footer */
+
+    /* =========================
+       GRADIENT STOPS (Colores base)
+       ========================= */
+    /* Intro / CTA / Mobile Nav */
+    --grad-intro-orange: hsl(13, 100%, 72%);     /* Orange 300 */
+    --grad-intro-red: hsl(353, 100%, 62%);       /* Red 550 */
+
+    /* Body (Infrastructure Section) */
+    --grad-dark-blue-1: hsl(237, 17%, 21%);      /* Purple 950 */
+    --grad-dark-blue-2: hsl(237, 23%, 31%);      /* Purple 900 */
+
+    /* =========================
+       READY-TO-USE GRADIENTS
+       ========================= */
+    /* Úsalo en: .hero-section y botones primarios */
+    --bg-gradient-intro: linear-gradient(135deg, var(--grad-intro-orange), var(--grad-intro-red));
+
+    /* Úsalo en: .infrastructure-section (sección de los teléfonos) */
+    --bg-gradient-body: linear-gradient(to bottom, var(--grad-dark-blue-1), var(--grad-dark-blue-2));
+
+
+
+}
+
+
+/* Reset básico moderno */
+*, *::before, *::after {
+    box-sizing: border-box; /* Fundamental: incluye el padding en el tamaño total */
+    margin: 0;
+    padding: 0;
+}
+img, picture, svg {
+    display: block; /* Elimina el espacio extraño debajo de las imágenes */
+    max-width: 100%; /* Hace que las imágenes sean responsivas automáticamente */
+}
+body {
+    font-family: var(--font-primary), sans-serif; /* Por defecto todo es Overpass */
+    font-weight: 300; /* Peso base light */
+    line-height: 1.8; /* Mejora la legibilidad */
+    /* Centrado opcional para ver el diseño en medio de la pantalla */
+    min-height: 100vh;
+
+}
+/* Tipografía base */
+h1, h2, h3 {
+    font-family: var(--font-secondary), sans-serif; /* Ubuntu */
+    color: var(--color-headings);
+}
+
+a {
+    text-decoration: none; /* Adiós subrayados */
+    font-family: var(--font-secondary), sans-serif;
+}
+/*.main{*/
+/*    display: grid;*/
+/*    grid-template-columns: 10% auto 10%;*/
+/*    background-color: var(--color-white);*/
+/*}*/
+
+/* 1. Elementos que SÍ deben estar centrados y limitados */
+.navbar,
+.features-wrapper,
+.infrastructure-wrapper,
+.laptop-wrapper,
+.footer-links
+{ /* Asumiendo que querrás centrar el footer también */
+    max-width: 1100px;
+    margin: 0 auto;    /* Centra el bloque horizontalmente */
+    padding: 0 20px;   /* Evita que el texto toque el borde en móviles */
+    width: 100%;       /* Asegura que ocupen el espacio disponible hasta el max */
+}
+
+header {
+    position: absolute; /* Clave: para que flote sobre el fondo rojo */
+    width: 100%;
+    top: 0;
+    z-index: 100; /* Siempre encima de todo */
+    padding-top: 3rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around; /* Reparte el espacio inteligentemente */
+}
+.logo{
+    padding: 0 0 0 15%;
+}
+.logo img{
+    width: 200%;
+
+    max-width: none;
+    height: auto;
+}
+.user-actions{
+    display: flex;
+    gap: 1.5rem; /* Espacio entre los dos botones */
+    padding: 0 22% 0 0;
+}
+
+/* El menú horizontal */
+.nav-links {
+    display: flex;
+    list-style: none; /* Quita los puntos */
+    gap: 2rem; /* Espacio entre palabras del menú */
+    padding: 0 0 0 15%
+}
+
+/* Los textos del menú (Product, Company...) */
+.nav-links button {
+    background: none;
+    border: none;
+    color: var(--color-white); /* Texto blanco sobre fondo rojo */
+    font-family: var(--font-secondary), sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; /* Para alinear la flechita junto al texto */
+    align-items: center;
+    gap: 8px; /* Espacio entre texto y flecha */
+}
+
+/* Ocultar los submenús por ahora para que no molesten */
+.dropdown-menu {
+    display: none;
+    /* Luego los haremos aparecer con JS o Hover */
+}
+.btn-login{
+    background: none;
+    border: none;
+    color: var(--color-white); /* Texto blanco sobre fondo rojo */
+    font-family: var(--font-secondary), sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    padding: 10px;
+}
+.btn-signup{
+    background-color: var(--color-white);
+    border: none;
+    color: var(--color-cta-hover);
+    font-family: var(--font-secondary), sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.75rem 1.5rem ;
+    border-radius: 25px;
+    min-width: 120px; /* O el tamaño que veas bien */
+    text-align: center;
+
+}
+/* =========================================
+   2. HERO SECTION (Fondo Rojo + Curva)
+   ========================================= */
+.hero-section {
+    /* Fondo degradado + patrón */
+    background-image: url('../images/bg-pattern-intro-desktop.svg'), var(--bg-gradient-intro);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    /* La curva característica abajo-izquierda */
+    border-bottom-left-radius: 100px;
+
+    /* Espacio interno generoso */
+    padding: 10rem 2rem 10rem 2rem;
+
+    /* Texto centrado y blanco */
+    text-align: center;
+    color: var(--color-white);
+}
+
+/* El título principal */
+.hero-section h1 {
+    font-size: 3.5rem;
+    color: var(--color-white); /* Forzar blanco sobre rojo */
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 3rem;
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.btn-start{
+    background-color: var(--color-white);
+    border: none;
+    color: var(--color-cta-hover);
+    font-family: var(--font-secondary), sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.75rem 1.5rem ;
+    border-radius: 25px;
+    min-width: 120px; /* O el tamaño que veas bien */
+    text-align: center;
+
+}
+.btn-learn{
+    background: none;
+    border: 2px solid var(--color-white);
+    color: var(--color-white); /* Texto blanco sobre fondo rojo */
+    font-family: var(--font-secondary), sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.75rem 1.5rem ;
+    border-radius: 25px;
+    min-width: 120px; /* O el tamaño que veas bien */
+    text-align: center;
+}
+.features-section{
+    padding: 8rem;
+    background-color: var(--color-white);
+}
+.features-section h2{
+    font-family: var(--font-primary), sans-serif;
+    font-size: 2.5rem;
+
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    text-align: center;
+}
+.features-section h3{
+    font-family: var(--font-primary), sans-serif;
+    font-size: 1.5rem;
+
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+.features-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual fracción */
+    align-items: center; /* Centra verticalmente */
+    gap: 0;
+    margin-top: -5rem;
+}
+.infrastructure-image img {
+    /* Mueve los teléfonos arriba o abajo hasta que encajen */
+    margin-top: -30px;
+    width: 120%;
+    height: auto;
+
+    /* O usa transform si prefieres */
+    transform: translateY(-75px) translateX(-80px);
+    /* 1. Libérala de la cárcel del grid */
+    max-width: none;
+
+
+    display: block;
+
+
+
+}
+.info-cards{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 3em;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+    padding: 10px;
+    gap: 1rem;
+}
+.infrastructure-section{
+    background-image: url('../images/bg-pattern-circles.svg'), var(--bg-gradient-body);
+    background-position: bottom left;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    /* La curva característica abajo-izquierda */
+    border-bottom-left-radius: 100px;
+    border-top-right-radius: 100px;
+    height: 20rem;
+
+    /* Reduce el padding vertical drásticamente */
+    padding: 2rem 2rem;
+
+    /* Quita height fijo si lo tenías, deja que el contenido mande */
+
+
+    /* IMPORTANTE: Posición relativa para poder mover cosas encima */
+    position: relative;
+    margin-top: -5rem; /* Espacio arriba para que quepan los teléfonos */
+
+    /* Texto centrado y blanco */
+    text-align: center;
+    color: var(--color-white);
+
+}
+
+.infrastructure-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual fracción */
+    gap: 3em;
+
+
+}
+.card-infrastructure{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+    padding: 40px;
+    gap: 1rem;
+
+}
+.infrastructure-section h2{
+    font-family: var(--font-primary), sans-serif;
+    font-size: 2.5rem;
+    color: var(--color-white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    text-align: left;
+    white-space: nowrap;
+    /*min-width: 500px;*/
+}
+.laptop-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual fracción */
+    gap: 3em;
+}
+
+/* 1. Ajuste al contenedor padre para permitir el desborde */
+.features-section {
+    overflow-x: hidden; /* Importante: para que no salga barra de scroll horizontal en la ventana */
+}
+
+/* 2. Truco para la imagen */
+.features-image img {
+    /* 1. La hacemos grande */
+    width: 190%;
+    max-width: none;
+
+
+    /* 2. La centramos verticalmente por si acaso */
+    display: block;
+
+    /* 3. EL TRUCO: La movemos solo un poco a la derecha */
+    /*translateX(10%) significa "muévete un 10% de tu propio ancho a la derecha" */
+    transform: translateX(15%);
+}
+.laptop-section{
+    padding: 8rem;
+    background-color: var(--color-white);
+    margin-top: 10rem;
+}
+
+
+
+
