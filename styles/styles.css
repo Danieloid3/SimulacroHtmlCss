@@ -57,7 +57,9 @@ body {
     line-height: 1.8; /* Mejora la legibilidad */
     /* Centrado opcional para ver el diseño en medio de la pantalla */
     min-height: 100vh;
-    max-width: 200vw;
+    max-width: 100%;
+    min-width: 300px;
+    overflow-x: hidden; /* Evita scroll horizontal indeseado */
 
 
 }
@@ -123,14 +125,14 @@ header {
     display: flex;
     list-style: none; /* Quita los puntos */
     gap: 2rem; /* Espacio entre palabras del menú */
-    padding: 0 0 0 15%
+    padding: 0 0 0 15%;
 }
 
 /* Los textos del menú (Product, Company...) */
 .nav-links button {
     background: none;
     border: none;
-    color: var(--color-white); /* Texto blanco sobre fondo rojo */
+     /* Texto blanco sobre fondo rojo */
     font-family: var(--font-secondary), sans-serif;
     font-weight: 700;
     font-size: 1rem;
@@ -138,6 +140,8 @@ header {
     display: flex; /* Para alinear la flechita junto al texto */
     align-items: center;
     gap: 8px; /* Espacio entre texto y flecha */
+
+    color: #eeeeee;
 }
 
 /* Ocultar los submenús por ahora para que no molesten */
@@ -433,11 +437,21 @@ footer{
     gap: 1rem;
     align-items: start;
     text-align: left;
-    color: var(--color-white);
+    color: var(--color-body-text)
+
 
 }
 .footer-links h4{
     margin-bottom: 1rem;
+    color: var(--color-white);
+}
+.footer-links ul li a{
+    color: #cecdcd;
+    font-family: var(--font-primary), sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    display: block;
 }
 ul{
     list-style: none;
@@ -458,7 +472,7 @@ ul{
 /* =========================================
    MEDIA QUERY: VERSIÓN MÓVIL (tablets y celulares)
    ========================================= */
-@media (max-width: 480px) {
+@media (max-width: 1200px) {
 
     /* 1. HEADER & HERO
        ========================================= */
@@ -572,9 +586,21 @@ ul{
     /* 5. SECCIÓN LAPTOP
        ========================================= */
     .laptop-section {
-        padding: 4rem 1.5rem;
         margin-top: 0;
+        padding: 3rem ;
+
+
     }
+    .laptop-wrapper{
+        display: flex;
+        flex-direction: column;
+    }
+    .laptop-cards{
+        padding: 3rem;
+        height: 50rem;
+        margin-left: -2rem
+    }
+
 
     /* 6. FOOTER
        ========================================= */
@@ -594,6 +620,35 @@ ul{
         grid-template-columns: 1fr; /* Links uno debajo de otro */
         gap: 2rem;
         text-align: center;
+    }
+
+
+    .infrastructure-section h2{
+        white-space: normal;
+        text-align: center;
+        font-family: var(--font-primary), sans-serif;
+
+    }
+    .infrastructure-image img{
+        transform: translateY(-8rem) ;
+    }
+    .features-section{
+        height: 90rem;
+        padding: 3.5rem;
+
+    }
+    /*.infrastructure-wrapper{*/
+    /*    height: auto;*/
+    /*}*/
+    .card-infrastructure{
+        margin-top: -8rem;
+    }
+    .infrastructure-section{
+        border-radius: 0 80px 0 80px;
+    }
+    .card-infrastructure p{
+
+        padding: 2rem;
     }
 }
 
