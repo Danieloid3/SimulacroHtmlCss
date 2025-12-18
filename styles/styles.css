@@ -472,6 +472,108 @@ ul{
 /* =========================================
    MEDIA QUERY: VERSIÓN MÓVIL (tablets y celulares)
    ========================================= */
+/* =========================================
+   EFECTOS HOVER (INTERACCIONES)
+   ========================================= */
+
+/* 1. Suavizado general (La magia) */
+/* Agregamos esto para que el cambio de color sea suave y no de golpe */
+.btn-signup, .btn-login, .btn-start, .btn-learn, .nav-links button, .footer-links ul li a {
+    transition: all 0.3s ease-in-out;
+}
+
+/* 2. Botones Primarios (Fondo Blanco -> Fondo Rojo Claro) */
+/* Aplica para Sign Up y Start for Free */
+.btn-signup:hover,
+.btn-start:hover {
+    background-color: var(--color-cta-hover); /* Se pone rojo clarito */
+    color: var(--color-white); /* El texto se pone blanco */
+    cursor: pointer;
+    transform: translateY(-3px); /* Un pequeño "saltito" hacia arriba */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Una sombra suave */
+}
+
+/* 3. Botón Secundario (Borde -> Relleno) */
+/* Aplica para Learn More */
+.btn-learn:hover {
+    background-color: var(--color-white); /* Se rellena de blanco */
+    color: var(--color-cta-text); /* El texto se pone rojo */
+    cursor: pointer;
+}
+
+/* 4. Enlaces de Navegación y Login */
+.nav-links button:hover,
+.btn-login:hover {
+    text-decoration: underline; /* Subrayado clásico */
+    opacity: 0.8; /* Se vuelve un poquito transparente */
+}
+
+/* 5. Enlaces del Footer */
+.footer-links ul li a:hover {
+    color: var(--color-cta-text); /* Se ponen del color rojo de la marca */
+    padding-left: 5px; /* Un pequeño movimiento a la derecha */
+}
+/* 1. Posicionamiento base (igual que antes) */
+.nav-links li {
+    position: relative;
+}
+
+.dropdown-menu {
+    /* Estado inicial: Oculto y transparente */
+    display: block; /* Truco: Lo dejamos en block pero oculto visualmente para poder animarlo */
+    visibility: hidden;
+    opacity: 0;
+
+    position: absolute;
+    top: 100%; /* Justo debajo */
+    left: 0;
+    background-color: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    min-width: 160px;
+    z-index: 100;
+
+    /* Animación suave */
+    transition: all 0.2s ease-in-out;
+    transform: translateY(10px); /* Empieza un poquito más abajo */
+}
+
+/* Estilos de los links internos */
+.dropdown-menu li a {
+    color: var(--color-headings);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+.dropdown-menu li a:hover {
+    font-weight: 700; /* Negrita al pasar el mouse por las opciones */
+    color: var(--color-body-text);
+}
+
+
+/* =========================================
+   LA MAGIA DEL HOVER (SIN JS)
+   ========================================= */
+
+/* Cuando pasas el mouse por el LI padre... */
+.nav-links li:hover .dropdown-menu {
+    visibility: visible; /* Aparece */
+    opacity: 1; /* Se vuelve opaco */
+    transform: translateY(0); /* Sube a su sitio original */
+}
+
+/* Girar la flechita al hacer hover */
+.nav-links li:hover .dropdown-toggle img {
+    transform: rotate(180deg);
+}
+
+/* Transición suave para la flecha */
+.dropdown-toggle img {
+    transition: transform 0.3s ease;
+}
+
 @media (max-width: 1200px) {
 
     /* 1. HEADER & HERO
